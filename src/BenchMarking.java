@@ -1,0 +1,19 @@
+import java.util.concurrent.Callable;
+
+import models.Results;
+
+public class BenchMarking {
+    public Results medirTiempo(Callable<Void> funcion ,String name,int sample){
+        try{
+            long inicio = System.nanoTime();
+            funcion.call();
+            long fin = System.nanoTime();
+            double duracion = fin-inicio;
+            Results resultado = new Results(duracion, name, sample);
+            return resultado;
+
+        }catch(Exception e ){
+          throw new RuntimeException("Error en la funcion"); 
+        }
+    }
+}
