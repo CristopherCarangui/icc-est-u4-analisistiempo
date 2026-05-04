@@ -3,7 +3,7 @@ import java.util.concurrent.Callable;
 import models.Results;
 
 public class BenchMarking {
-    public Results medirTiempo(Callable<Void> funcion ,String name,int sample){
+    public static Results medirTiempo(Callable<Void> funcion ,String name,int sample){
         try{
             long inicio = System.nanoTime();
             funcion.call();
