@@ -1,6 +1,5 @@
-import java.util.concurrent.Callable;
-
 import Controllers.SortMethods;
+import java.util.concurrent.Callable;
 import models.Results;
 
 public class App {
@@ -8,6 +7,7 @@ public class App {
         int size = 100000;
         int [] arreglo = generate(size);
         int [] arreglo2 = arreglo.clone();
+        int [] arreglo3 = arreglo.clone();
 
         SortMethods metodos = new SortMethods();
 
@@ -26,6 +26,13 @@ public class App {
         };
         Results ruBuble = BenchMarking.medirTiempo(funcionBubbleAvz, "Burbuja Avz", size);
         System.out.println(ruBuble.getName() + "=" + ruBuble.getTime());
+
+        Callable <Void> funcionBubbleshell = ()->{
+            metodos.sortBubbleshell(arreglo3);
+            return null;
+        };
+        Results ruBuble1 = BenchMarking.medirTiempo(funcionBubbleshell, "Burbuja Shell", size);
+        System.out.println(ruBuble1.getName() + "=" + ruBuble1.getTime());
     }
     public static int [] generate(int size){
         int [] array = new int[size];

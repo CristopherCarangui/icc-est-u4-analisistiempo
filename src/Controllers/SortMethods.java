@@ -34,4 +34,20 @@ public class SortMethods {
 
     }
 
+    public void sortBubbleshell(int[] array){
+        int a = array.length;
+        for(int gap= a/2; gap>0;gap/=2){
+            for(int i= gap;i<a; i++){
+                int aux = array[i];
+                int j=i;
+                while(j>=gap && array[j-gap]>aux){
+                    array[j] = array[j-gap];
+                    j-=gap;
+                }
+                array[j] = aux;
+            }
+            
+        }
+    }
+
 }
